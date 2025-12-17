@@ -1,0 +1,22 @@
+package br.com.xmacedo.ruleenginebystrategyandregistrypattern.service;
+
+import br.com.xmacedo.ruleenginebystrategyandregistrypattern.model.Rule;
+import org.springframework.stereotype.Component;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Component
+public class RuleRegistry {
+    private final Map<String, Rule> rulesMap = new HashMap<>();
+
+    public RuleRegistry(List<Rule> rules){
+        for(Rule rule : rules){
+            rulesMap.put(rule.getName(), rule);
+        }
+    }
+
+    public Rule getRule(String ruleName){
+        return rulesMap.get(ruleName);
+    }
+}
